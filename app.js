@@ -32,7 +32,15 @@ $("authForm").onsubmit=async e=>{
  message($("authMessage"),"Procesando...");
  if(mode==="signup"){
   if(!/^[a-zA-Z0-9_]{3,18}$/.test(username)){message($("authMessage"),"El usuario debe tener 3-18 caracteres: letras, números o _","error");return;}
-  const {data,error}=await client.auth.signUp({email,password,options:{data:{username}}});
+  
+const {data,error}=await client.auth.signUp({
+  email,
+  password,
+  options: {
+    emailRedirectTo: "https://donatoo0616.github.io/trivia-global/",
+    data: { username }
+  }
+});
   if(error){message($("authMessage"),error.message,"error");return;}
   if(data.session) await enterApp(data.user); else message($("authMessage"),"Cuenta creada. Revisá tu correo para confirmar el registro.","success");
  }else{
