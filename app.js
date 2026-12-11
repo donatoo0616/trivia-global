@@ -10,7 +10,16 @@ let score = 0, streak = 0, difficulty = 1, answeredCount = 0, usedIds = new Set(
 
 function message(el, text, kind="muted"){el.textContent=text;el.className=kind+" small";}
 function show(id, yes=true){$(id).classList.toggle("hidden",!yes);}
-function setMode(next){mode=next;$("authTitle").textContent=next==="signup"?"Crear cuenta":"Iniciar sesión";$("authSubmit").textContent=next==="signup"?"Crear cuenta":"Entrar";$("username").parentElement.classList.toggle("hidden",next==="login");$("signupTab").className=next==="signup"?"":"secondary";$("loginTab").className=next==="login"?"":"secondary";message($("authMessage"),"");}
+function setMode(next){
+  mode=next;
+  $("authTitle").textContent=next==="signup"?"Crear cuenta":"Iniciar sesión";
+  $("authSubmit").textContent=next==="signup"?"Crear cuenta":"Entrar";
+  $("username").parentElement.classList.toggle("hidden",next==="login");
+  $("username").required=next==="signup";
+  $("signupTab").className=next==="signup"?"":"secondary";
+  $("loginTab").className=next==="login"?"":"secondary";
+  message($("authMessage"),"");
+}
 $("signupTab").onclick=()=>setMode("signup");$("loginTab").onclick=()=>setMode("login");
 
 async function boot(){
