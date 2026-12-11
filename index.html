@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TRIVIA | Cultura general</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{color-scheme:dark;--bg:#090d18;--panel:#121a2b;--panel2:#18233a;--line:#283653;--txt:#f3f6ff;--muted:#9ba9c4;--blue:#6d8cff;--cyan:#51d8df;--gold:#f5c85b;--red:#ff7777}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 15% 0%,#1b2c50 0,transparent 35%),var(--bg);color:var(--txt);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+button,input{font:inherit}button{cursor:pointer;border:0;border-radius:12px;padding:12px 16px;font-weight:750;background:var(--blue);color:white}button:disabled{opacity:.45;cursor:not-allowed}.secondary{background:var(--panel2);border:1px solid var(--line)}.danger{background:#6c2d3b}.wrap{width:min(1060px,92vw);margin:auto;padding:26px 0 60px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:28px}.brand{font-size:24px;font-weight:950;letter-spacing:2px}.brand span{color:var(--cyan)}.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.panel{background:linear-gradient(145deg,#151f34,#101727);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 14px 45px #0003}.hidden{display:none!important}.tabs{display:flex;gap:8px;margin:16px 0}.tabs button{flex:1}.tabs .active{background:var(--cyan);color:#07131a}.field{display:grid;gap:6px;margin:12px 0}.field input{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:#0b1220;color:var(--txt)}h1{font-size:clamp(28px,5vw,44px);line-height:1.05;margin:5px 0 12px}h2{margin:0 0 12px;font-size:21px}.stats{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}.stat{background:var(--panel2);border:1px solid var(--line);padding:10px 14px;border-radius:13px;min-width:120px}.stat b{display:block;font-size:22px}.option{display:block;width:100%;text-align:left;background:var(--panel2);border:1px solid var(--line);margin:9px 0;padding:15px;border-radius:13px;color:var(--txt)}.option:hover{border-color:var(--cyan)}.option.correct{border-color:#48d69a;background:#12372f}.option.wrong{border-color:var(--red);background:#3c202a}.bar{height:8px;background:#26334d;border-radius:9px;overflow:hidden;margin:12px 0}.bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--cyan));width:0}.rankrow{display:grid;grid-template-columns:44px 1fr auto;gap:10px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}.rankrow:last-child{border:0}.place{font-weight:900;color:var(--gold)}.score{font-weight:850;font-variant-numeric:tabular-nums}.notice{padding:11px 13px;border-radius:10px;background:#352b17;color:#ffe5a4;margin:12px 0}.success{color:#6ee7b7}.error{color:#ff9999}.small{font-size:13px}.pill{display:inline-block;padding:4px 9px;border:1px solid var(--line);border-radius:99px;color:var(--muted);font-size:12px}
+@media(max-width:720px){.grid{grid-template-columns:1fr}.top{align-items:flex-start}.top button{padding:9px 11px}.panel{padding:18px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top"><div class="brand">TRI<span>VIA</span></div><div id="userArea" class="muted small">Sin iniciar sesión</div></header>
+
+  <section id="setup" class="panel">
+    <h1>Tu próximo récord empieza acá.</h1>
+    <p class="muted">Trivia de cultura general con dificultad progresiva y dos rankings globales.</p>
+    <div class="notice">Antes de publicar: abrí <b>app.js</b> dentro de este archivo y pegá la URL y la clave pública de tu proyecto Supabase. Los pasos están en LEEME.txt.</div>
+  </section>
+
+  <section id="auth" class="panel">
+    <h2 id="authTitle">Crear cuenta</h2>
+    <div class="tabs"><button id="signupTab">Registrarme</button><button id="loginTab" class="secondary">Iniciar sesión</button></div>
+    <form id="authForm">
+      <div class="field"><label>Nombre de usuario</label><input id="username" minlength="3" maxlength="18" autocomplete="username" required placeholder="Ej. Donato16"></div>
+      <div class="field"><label>Correo electrónico</label><input id="email" type="email" autocomplete="email" required placeholder="tu@email.com"></div>
+      <div class="field"><label>Contraseña</label><input id="password" type="password" minlength="8" autocomplete="current-password" required placeholder="Mínimo 8 caracteres"></div>
+      <button id="authSubmit" type="submit">Crear cuenta</button>
+    </form>
+    <p id="authMessage" class="small muted" aria-live="polite"></p>
+  </section>
+
+  <main id="app" class="hidden">
+    <section class="panel" style="margin-bottom:18px">
+      <div class="top" style="margin:0"><div><span class="pill">MODO COMPETITIVO</span><h1>¿Cuánto sabés?</h1><p class="muted">Una respuesta incorrecta termina la partida. Cada acierto suma puntos y aumenta el desafío.</p></div><button id="logout" class="secondary">Cerrar sesión</button></div>
+      <div class="stats"><div class="stat"><span class="muted small">Puntos de esta partida</span><b id="currentScore">0</b></div><div class="stat"><span class="muted small">Racha correcta</span><b id="streak">0</b></div><div class="stat"><span class="muted small">Dificultad</span><b id="difficulty">Fácil</b></div></div>
+      <div class="bar"><i id="progress"></i></div>
+      <div id="gameIntro"><button id="startGame">EMPEZAR A JUGAR</button><p class="muted small">Las preguntas contestadas se guardan para evitar que vuelvan a aparecer en tus próximas partidas.</p></div>
+      <div id="gameArea" class="hidden">
+        <div class="muted small" id="questionMeta"></div><h2 id="questionText"></h2><div id="options"></div><p id="answerMessage" aria-live="polite"></p><button id="continue" class="hidden">Continuar</button>
+      </div>
+      <div id="gameOver" class="hidden"><h2>Fin de la partida</h2><p id="finalText"></p><button id="playAgain">JUGAR OTRA VEZ</button></div>
+    </section>
+
+    <section class="grid">
+      <div class="panel"><h2>🥇 Ranking: mejor partida</h2><p class="muted small">El récord más alto de cada jugador.</p><div id="bestRanking" class="muted">Cargando...</div></div>
+      <div class="panel"><h2>🌍 Ranking: puntos acumulados</h2><p class="muted small">La suma de todas las partidas.</p><div id="totalRanking" class="muted">Cargando...</div></div>
+    </section>
+  </main>
+</div>
+<script src="app.js"></script>
+</body></html>

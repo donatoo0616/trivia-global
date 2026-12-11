@@ -1,0 +1,30 @@
+TRIVIA ONLINE - INSTRUCCIONES
+
+IMPORTANTE
+Este proyecto necesita Supabase para registro, inicio de sesión y rankings compartidos. GitHub Pages por sí solo no guarda cuentas ni puntuaciones globales.
+
+1) Crear un proyecto en https://supabase.com/
+2) En Supabase, abrir SQL Editor > New query.
+3) Copiar todo el contenido de database.sql, pegarlo y ejecutar.
+4) En Project Settings > API, copiar:
+   - Project URL
+   - anon/public key
+5) Abrir app.js y reemplazar:
+   SUPABASE_URL = "PEGAR_URL_DEL_PROYECTO"
+   SUPABASE_ANON_KEY = "PEGAR_CLAVE_PUBLICA_ANON"
+   La clave anon/public está pensada para el navegador. NUNCA pongas la service_role key en este archivo.
+6) Subir index.html y app.js a un repositorio de GitHub y activar Settings > Pages.
+
+CÓMO FUNCIONA
+- Dos tablas públicas: mejor partida y puntos acumulados.
+- Cada pregunta respondida se guarda en question_history para que no vuelva a salirle a ese usuario.
+- La corrección y los puntos se calculan mediante una función SQL del servidor.
+- La dificultad sube cada cinco respuestas correctas consecutivas.
+- Los puntos por respuesta son 10 x nivel de dificultad.
+
+NOTAS IMPORTANTES
+- El paquete incluye 20 preguntas de ejemplo. Es una base inicial, no una colección infinita. Para que el juego tenga recorrido real, hay que cargar muchas más preguntas en Supabase, repartidas entre las cinco dificultades y distintas categorías.
+- Las preguntas se eligen al azar dentro del nivel actual. Si se agotan las preguntas de un nivel, el juego intenta pasar al siguiente.
+- Para un lanzamiento público conviene añadir verificación de correo, límites anti-spam y moderación de nombres de usuario.
+- La clave anon/public puede estar en el navegador; la service_role key nunca.
+- Probá primero con dos cuentas distintas para verificar que ambos rankings se actualicen.
