@@ -1,6 +1,6 @@
 // 1) Pegá estos datos desde Supabase > Project Settings > API.
-const SUPABASE_URL = "PEGAR_URL_DEL_PROYECTO";
-const SUPABASE_ANON_KEY = "PEGAR_CLAVE_PUBLICA_ANON";
+const SUPABASE_URL = "https://gpzgksufxrqshijqhftv.supabase.co/rest/v1/";
+const SUPABASE_ANON_KEY = "sb_publishable_fiE-33iySGunyLQS1sH0Uw_2i3-8iv3";
 const configured = SUPABASE_URL.startsWith("https://") && !SUPABASE_ANON_KEY.startsWith("PEGAR_");
 const client = configured ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
 
