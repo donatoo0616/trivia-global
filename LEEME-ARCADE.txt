@@ -1,0 +1,20 @@
+TRIVIA GLOBAL - ACTUALIZACION ARCADE + AJUSTES
+
+En GitHub, reemplazá estos dos archivos del repositorio:
+- app.js
+- index.html
+
+No reemplaces database.sql ni vuelvas a ejecutar el SQL inicial. La base actual ya tiene perfiles, partidas, historial y rankings.
+
+NOVEDADES:
+- Apartado Ajustes con música arcade, control de volumen y selector de fondo.
+- Los ajustes se guardan en el navegador.
+- La dificultad sube cada 10 respuestas correctas (antes subía cada 5).
+- La música se genera en el navegador y empieza después de activar la opción o tocar JUGAR, porque el navegador requiere interacción.
+
+IMPORTANTE SOBRE EL MODO ARCADE:
+- Los jugadores eligen un nombre único.
+- La sesión queda guardada en el navegador actual.
+- Si se borran los datos del navegador o se cambia de dispositivo, el jugador anónimo no puede recuperar su cuenta.
+- Los nombres no están verificados: otra persona podría intentar registrar un nombre antes que su dueño.
+- Supabase sigue aplicando un límite de creación de usuarios anónimos por IP; esto elimina los correos, no todos los límites.
