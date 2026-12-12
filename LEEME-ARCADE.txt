@@ -1,0 +1,24 @@
+TRIVIA GLOBAL - ACTUALIZACIÓN DE AJUSTES Y DIFICULTAD
+
+En GitHub, reemplazá estos tres archivos dentro de la carpeta trivia_arcade:
+- index.html
+- app.js
+- LEEME-ARCADE.txt (opcional, solo instrucciones)
+
+No reemplaces database.sql ni vuelvas a ejecutar el SQL inicial.
+
+CAMBIOS:
+- Ajustes ahora se abre como una ventana centrada sobre la página, con fondo oscurecido.
+- Se puede cerrar con la X, tocando fuera de la ventana o con Escape.
+- Música arcade activable/desactivable y volumen regulable.
+- Selector de cinco colores de fondo.
+- La dificultad empieza siempre en Fácil y aumenta cada 10 respuestas correctas.
+- Se corrigió el salto automático de dificultad: si ya no quedan preguntas nuevas de un nivel, puede reutilizar preguntas de ese mismo nivel en partidas posteriores, pero no repite preguntas dentro de la partida actual.
+- Los ajustes siguen guardándose en el navegador.
+
+IMPORTANTE SOBRE EL MODO ARCADE:
+- Los jugadores eligen un nombre único.
+- La sesión queda guardada en el navegador actual.
+- Si se borran los datos del navegador o se cambia de dispositivo, el jugador anónimo no puede recuperar su cuenta.
+- Los nombres no están verificados: otra persona podría intentar registrar un nombre antes que su dueño.
+- Supabase sigue aplicando un límite de creación de usuarios anónimos por IP.
